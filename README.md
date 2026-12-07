@@ -49,7 +49,7 @@ The **eShopOnWeb** sample is related to the [eShopOnContainers](https://github.c
 The goal for this sample is to demonstrate some of the principles and patterns described in the [eBook](https://aka.ms/webappebook). It is not meant to be an eCommerce reference application, and as such it does not implement many features that would be obvious and/or essential to a real eCommerce application.
 
 > ### VERSIONS
-> #### The `main` branch is currently running ASP.NET Core 11.0.
+> #### This project targets .NET 10 and ASP.NET Core 10.0.
 > #### Older versions are tagged.
 
 ## Topics (eBook TOC)
@@ -156,7 +156,7 @@ Note that if you run the apps this way, you'll need to stop them manually in ord
 
 ### Working with EF Core migrations
 
-The apps apply migrations on startup, so you don't need to run `dotnet ef database update`. If you change the model and need to create migrations, install the [EF Core tools](https://learn.microsoft.com/ef/core/cli/dotnet) (`dotnet tool update --global dotnet-ef`) and run these commands from the Web folder (`migrations add` doesn't need a database; commands that connect to one, such as `dotnet ef migrations list`, need a `--connection` argument):
+The apps apply migrations on startup, so you don't need to run `dotnet ef database update`. To create migrations after changing the model, run `dotnet tool restore` from `src/Web` to install the [EF Core tools](https://learn.microsoft.com/ef/core/cli/dotnet), then run the commands below from the same folder. Commands that connect to a database, such as `dotnet ef migrations list`, also need a `--connection` argument.
 
 ```
 dotnet ef migrations add InitialModel --context catalogcontext -p ../Infrastructure/Infrastructure.csproj -s Web.csproj -o Data/Migrations

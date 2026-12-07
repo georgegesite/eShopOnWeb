@@ -1,4 +1,5 @@
 .dockerignore
+.dotnet
 .env
 .git
 .gitignore

@@ -26,14 +26,14 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: '11.0.x'
+        dotnet-version: '10.0.x'
 
     - name: Build with dotnet
       run: dotnet build ${{ env.SOLUTION_FILE }} --configuration Release
 
       # Browsers install to the shared Playwright cache, so the Release build's script works for the Debug test run.
     - name: Install Playwright browsers
-      run: pwsh tests/EndToEndTests/bin/Release/net11.0/playwright.ps1 install --with-deps chromium
+      run: pwsh tests/EndToEndTests/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
 
       # The EndToEnd tests start the Web app on https://localhost:5001.
     - name: Create HTTPS development certificate

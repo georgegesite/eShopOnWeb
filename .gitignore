@@ -11,6 +11,7 @@
 *.userprefs
 
 # Build results
+/.dotnet/
 [Dd]ebug/
 [Dd]ebugPublic/
 [Rr]elease/
@@ -260,3 +261,12 @@ pub/
 .devcontainer
 
 .azure
+
+# Local teaching workspace created by the teach skill
+/MISSION.md
+/RESOURCES.md
+/NOTES.md
+/lessons/
+/reference/
+/learning-records/
+/assets/
